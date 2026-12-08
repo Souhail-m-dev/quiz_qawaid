@@ -196,11 +196,7 @@ export default function ExamResults() {
       const skipped = selectedRows.length - eligibleRows.length;
 
       if (eligibleRows.length === 0) {
-        if (minScore === null) {
-          setBulkInfo("Aucun certificat généré: seuil certificat non configuré pour cet examen.");
-        } else {
-          setBulkInfo(`Aucun certificat généré: aucun candidat sélectionné n'est éligible (>= ${minScore}% et soumis).`);
-        }
+        setBulkInfo('Aucun certificat généré: aucun candidat sélectionné n\'a soumis sa copie.');
         return;
       }
 
@@ -221,7 +217,7 @@ export default function ExamResults() {
       downloadBlob(zipBlob, `certificats-${sanitizeFileName(exam.slug)}-${day}.zip`);
 
       setBulkInfo(
-        `ZIP généré: ${eligibleRows.length} candidat(s) inclus, ${skipped} exclu(s) (non soumis ou score < ${minScore}%).`
+        `ZIP généré: ${eligibleRows.length} candidat(s) inclus, ${skipped} exclu(s) (non soumis ou sous le seuil).`
       );
     } catch (e) {
       setBulkInfo(e?.message || 'Échec de génération ZIP.');
@@ -246,7 +242,7 @@ export default function ExamResults() {
       setMailInfo(
         certTemplate
           ? (minScore === null
-              ? 'Aucun envoi: seuil certificat non configuré sur cet examen.'
+              ? "Aucun envoi: aucun candidat sélectionné n'a soumis sa copie avec un email."
               : "Aucun envoi: aucun candidat sélectionné n'est éligible avec un email.")
           : 'Aucun envoi: aucun candidat soumis avec un email.'
       );
@@ -271,6 +267,9 @@ export default function ExamResults() {
             examTitle: exam.title,
             score: r.attempt.score,
             total: r.attempt.total,
+            passed: minScore != null && r.attempt.total > 0
+              ? (r.attempt.score / r.attempt.total) * 100 >= minScore
+              : undefined,
             questions: buildReviewRows(r.attempt.answers, exam.questions_snapshot)
           };
           if (certTemplate) {
@@ -424,7 +423,7 @@ export default function ExamResults() {
             {!certTemplate
               ? "Cette instance n'émet pas de certificat. Envoi du résultat par email."
               : minScore === null
-                ? 'Certificat: seuil non configuré sur cet examen.'
+                ? 'Certificat: aucun seuil configuré → émis pour toute copie soumise.'
                 : `Certificat: tentative soumise + score >= ${minScore}%.`}
           </p>
         </div>
@@ -454,7 +453,7 @@ export default function ExamResults() {
             <button
               type="button"
               className="btn-secondary"
-              disabled={selectedCount === 0 || generatingZip || sendingMails || minScore === null}
+              disabled={selectedCount === 0 || generatingZip || sendingMails}
               onClick={generateBulkCertificatesZip}
             >
               {generatingZip ? 'Génération ZIP…' : 'Générer certificats (ZIP)'}

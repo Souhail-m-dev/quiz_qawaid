@@ -1,6 +1,9 @@
 import { jsPDF } from 'jspdf';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
+import { isCertificateEligible } from './certEligibility.js';
+
+export { isCertificateEligible };
 
 const TEMPLATE_URL = '/certificat.jpg';
 
@@ -45,13 +48,6 @@ export function formatCertificateDate(date = new Date()) {
     month: '2-digit',
     day: '2-digit'
   });
-}
-
-export function isCertificateEligible(attempt, minScorePercent) {
-  if (!attempt?.submitted_at) return false;
-  if (!attempt?.total || attempt.total <= 0) return false;
-  if (typeof minScorePercent !== 'number' || Number.isNaN(minScorePercent)) return false;
-  return (attempt.score / attempt.total) >= (minScorePercent / 100);
 }
 
 export function sanitizeFileName(s) {

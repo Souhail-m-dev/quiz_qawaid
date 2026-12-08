@@ -47,6 +47,7 @@ export default function CandidateAttemptDetail() {
   const [generating, setGenerating] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendMsg, setSendMsg] = useState(null);
+  const [sendTo, setSendTo] = useState('');
 
   useEffect(() => {
     (async () => {
@@ -93,6 +94,7 @@ export default function CandidateAttemptDetail() {
         return;
       }
       setCandidate(candData);
+      setSendTo(candData.email || '');
 
       const { data: attempts, error: attemptErr } = await supabase
         .from('attempts')
@@ -310,7 +312,11 @@ export default function CandidateAttemptDetail() {
   const eligible = isCertificateEligible(attempt, minScore);
   const certTemplate = certTemplateFor(exam?.tenant_id); // null => instance sans certificat
   const canCertify = eligible && !!certTemplate;          // un certificat sera émis
-  const canSend = !!candidate?.email && !!attempt?.submitted_at; // email possible (avec ou sans cert)
+  // Email possible (avec ou sans cert). Adresse modifiable si le candidat n'en a pas.
+  const recipient = sendTo.trim();
+  const canSend = !!recipient && !!attempt?.submitted_at;
+  const scorePercent = attempt?.total > 0 ? (attempt.score / attempt.total) * 100 : null;
+  const passed = minScore != null && scorePercent != null ? scorePercent >= minScore : undefined;
 
   const downloadCertificate = async (format) => {
     if (!canCertify || !candidate || !exam) return;
@@ -348,12 +354,13 @@ export default function CandidateAttemptDetail() {
     setSendMsg(null);
     try {
       const body = {
-        to: candidate.email,
+        to: recipient,
         studentName: candidate.full_name,
         examId: exam.id,
         examTitle: exam.title,
         score: attempt.score,
         total: attempt.total,
+        passed,
         questions: buildReviewRows(answers, exam.questions_snapshot)
       };
       // Certificat joint uniquement si l'instance en émet un et le candidat est éligible.
@@ -382,9 +389,9 @@ export default function CandidateAttemptDetail() {
       supabase.rpc('log_activity', {
         p_action: body.pdfBase64 ? 'certificate_email' : 'result_email',
         p_exam_id: id, p_candidate_id: candidateId, p_attempt_id: attempt?.id || null,
-        p_meta: { to: candidate.email }
+        p_meta: { to: recipient }
       });
-      setSendMsg({ type: 'ok', text: `${body.pdfBase64 ? 'Certificat' : 'Résultat'} envoyé à ${candidate.email}.` });
+      setSendMsg({ type: 'ok', text: `${body.pdfBase64 ? 'Certificat' : 'Résultat'} envoyé à ${recipient}.` });
     } catch (e) {
       setSendMsg({ type: 'err', text: e?.message || "Échec de l'envoi." });
     } finally {
@@ -469,7 +476,7 @@ export default function CandidateAttemptDetail() {
               {!certTemplate
                 ? "Cette instance n'émet pas de certificat. Le résultat peut être envoyé par email."
                 : minScore === null
-                  ? 'Seuil certificat non configuré sur cet examen.'
+                  ? 'Aucun seuil configuré: le certificat est émis pour toute copie soumise.'
                   : eligible
                     ? `Éligible: examen soumis avec score >= ${minScore}%.`
                     : `Non éligible: certificat réservé aux tentatives soumises avec score >= ${minScore}%.`}
@@ -501,11 +508,21 @@ export default function CandidateAttemptDetail() {
               className="btn-primary"
               disabled={!canSend || sending || generating}
               onClick={sendCertificateEmail}
-              title={!candidate?.email ? 'Aucun email pour ce candidat.' : undefined}
+              title={!canSend ? 'Tentative non soumise ou aucune adresse email.' : undefined}
             >
               {sending ? 'Envoi…' : (canCertify ? 'Envoyer le certificat' : 'Envoyer le résultat par mail')}
             </button>
           </div>
+        </div>
+        <div className="mt-3">
+          <label className="block text-[10px] uppercase tracking-widest text-accent mb-1">Envoyer à</label>
+          <input
+            type="email"
+            value={sendTo}
+            onChange={(e) => setSendTo(e.target.value)}
+            placeholder="Aucun email enregistré: saisir l'adresse d'envoi"
+            className="w-full sm:w-96 bg-bg/60 border border-accent/30 rounded px-3 py-2 text-white text-sm focus:border-accent outline-none"
+          />
         </div>
         {sendMsg && (
           <p className={`mt-3 text-sm ${sendMsg.type === 'ok' ? 'text-correct' : 'text-incorrect'}`}>

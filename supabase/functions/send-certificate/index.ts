@@ -29,6 +29,7 @@ Deno.serve(async (req) => {
     pdfBase64?: string;
     score?: number;
     total?: number;
+    passed?: boolean;
     questions?: Array<{ q: string; your: string; correct: string; ok?: boolean }>;
   };
 
@@ -38,7 +39,7 @@ Deno.serve(async (req) => {
     return json({ error: 'Invalid JSON body.' }, 400);
   }
 
-  const { to, examId, examTitle, fileName, pdfBase64, score, total, questions } = payload;
+  const { to, examId, examTitle, fileName, pdfBase64, score, total, passed, questions } = payload;
   if (!to || !examId) {
     return json({ error: 'Missing required fields (to, examId).' }, 400);
   }
@@ -94,7 +95,8 @@ Deno.serve(async (req) => {
   const hasScore = typeof score === 'number' && typeof total === 'number' && total > 0;
   const percent = hasScore ? Math.round((score / total) * 100) : null;
   const resultLine = hasScore ? `${score}/${total} (${percent}%)` : '';
-  const subject = `Résultat examen — ${finalExamTitle}`;
+  const hasPassed = typeof passed === 'boolean';
+  const subject = (hasPassed && !passed ? 'Résultat examen' : hasCert ? 'Certificat' : 'Résultat examen') + ` — ${finalExamTitle}`;
 
   const esc = (s: unknown) =>
     String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -146,7 +148,9 @@ Deno.serve(async (req) => {
 
           <tr><td style="padding:20px 32px 4px;color:#E6DFD1;font-size:15px;line-height:1.7;">
             <p style="margin:0 0 14px;">As salām ‘alaykum wa rahmatullāhi wa barakātuh,</p>
-            <p style="margin:0;">Nous avons le plaisir de vous informer que vous avez <strong style="color:#10B981;">réussi l'examen</strong> : <strong style="color:#F9FAFB;">${finalExamTitle}</strong>.</p>
+            <p style="margin:0;">${hasPassed && !passed
+              ? `Voici le résultat de votre examen : <strong style="color:#F9FAFB;">${finalExamTitle}</strong>.`
+              : `Nous avons le plaisir de vous informer que vous avez <strong style="color:#10B981;">réussi l'examen</strong> : <strong style="color:#F9FAFB;">${finalExamTitle}</strong>.`}</p>
           </td></tr>
 
           <tr><td style="padding:14px 32px 6px;">
@@ -169,7 +173,7 @@ Deno.serve(async (req) => {
           </td></tr>
 
           <tr><td align="center" style="padding:22px 28px 26px;">
-            <p style="margin:0;font-size:11px;color:#6B7280;letter-spacing:.5px;">${appName} · Certificat envoyé par e-mail</p>
+            <p style="margin:0;font-size:11px;color:#6B7280;letter-spacing:.5px;">${appName} · ${hasCert ? 'Certificat envoyé par e-mail' : 'Résultat envoyé par e-mail'}</p>
           </td></tr>
           <tr><td style="height:4px;background:#C5A059;font-size:0;line-height:0;">&nbsp;</td></tr>
         </table>
