@@ -1,6 +1,8 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { useTenantBranding } from '../lib/useTenantBranding.js';
+import { TENANT_HOST } from '../lib/tenantHost.js';
+import { INSTITUTES } from '../config/institutes.js';
 
 const hexToRgb = (hex) => {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
@@ -9,19 +11,23 @@ const hexToRgb = (hex) => {
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
 };
 
-// Portée « feuille de QCM » : surfaces publiques (vitrine, examen, révision, espace élève).
-// L'encre de l'institut vient de tenants.accent_color (hex) quand la RPC le renvoie; sinon marine.
+// Portée « feuille » : surfaces publiques (vitrine, examen, révision, espace élève).
+// Palette par institut (config/institutes.js), surchargée par tenants.accent_color si la RPC le renvoie.
+// Logos en coins sur les pages intérieures ; l'accueil porte son propre logo central.
 export default function PublicLayout() {
   const branding = useTenantBranding();
+  const { pathname } = useLocation();
+  const inst = INSTITUTES[TENANT_HOST];
   const rgb = hexToRgb(branding?.accent_color);
   const style = rgb ? { '--c-accent': rgb, '--c-accent-light': rgb, '--c-primary': rgb } : undefined;
+  const logo = branding?.logo_url || inst?.logo;
   return (
-    <div className="sheet flex flex-col" style={style}>
+    <div className={`sheet flex flex-col ${inst?.theme || ''}`} style={style}>
       <main className="flex-1">
-        {branding?.logo_url && (
+        {logo && pathname !== '/' && (
           <>
-            <img src={branding.logo_url} alt="" className="sheet-corner sheet-corner-l" />
-            <img src={branding.logo_url} alt="" className="sheet-corner sheet-corner-r" aria-hidden />
+            <img src={logo} alt="" className="sheet-corner sheet-corner-l" />
+            <img src={logo} alt="" className="sheet-corner sheet-corner-r" aria-hidden />
           </>
         )}
         <Outlet />

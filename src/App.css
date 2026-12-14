@@ -73,6 +73,47 @@ body:has(.sheet) { background: rgb(238 240 247); }
 /* Arabe : lisible et respecté, grand corps, interligne généreux */
 .sheet [dir='rtl'], .sheet .font-arabic { font-family: 'Amiri', 'Noto Naskh Arabic', serif; line-height: 1.9; }
 
+
+/* Palettes d'institut, tirées de l'encre de chaque logo.
+   --c-orn : ornement (filets, motifs), jamais du texte. */
+.sheet { --c-orn: 120 130 170; }
+.sheet.theme-abou {
+  --c-primary: 31 33 72; --c-primary-light: 48 52 104;
+  --c-accent: 31 33 72; --c-accent-light: 48 52 104;
+  --c-bg: 247 243 233; --c-surface: 255 253 248;
+  --c-white: 33 31 45; --c-muted: 98 92 82;
+  --c-orn: 176 138 62;
+}
+.sheet.theme-miloud {
+  --c-primary: 22 84 64; --c-primary-light: 34 110 84;
+  --c-accent: 22 84 64; --c-accent-light: 34 110 84;
+  --c-bg: 243 245 240; --c-surface: 252 253 251;
+  --c-white: 30 32 30; --c-muted: 84 94 88;
+  --c-graphite: 35 31 32;
+  --c-orn: 150 120 60;
+}
+body:has(.theme-abou) { background: rgb(247 243 233); }
+body:has(.theme-miloud) { background: rgb(243 245 240); }
+
+/* Accueil : arche (mihrab) portant le logo, motif d'étoile à huit pointes */
+.home-pattern { position: absolute; inset: 0; width: 100%; height: 100%; color: rgb(var(--c-orn)); opacity: .2;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 35%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 70% 80% at 50% 35%, #000 20%, transparent 75%); pointer-events: none; }
+.home-arch {
+  width: clamp(14rem, 40vw, 21rem); aspect-ratio: 4 / 5; display: grid; place-items: center; padding: 1.25rem 1rem 1rem;
+  border-radius: 999px 999px 1rem 1rem; background: rgb(var(--c-surface)); border: 1.5px solid rgb(var(--c-orn));
+  outline: 1px solid rgb(var(--c-orn) / .5); outline-offset: 7px;
+  box-shadow: 0 28px 48px -28px rgb(var(--c-accent) / .45);
+}
+.home-arch img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.home-rise { animation: home-rise .9s var(--glide) both; }
+@keyframes home-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Matières : carte-lien, médaillon étoilé */
+.subject-card { transition: transform .35s var(--glide), border-color .2s ease, background .2s ease; }
+.subject-card:hover, .subject-card:focus-visible { transform: translateY(-2px); border-color: rgb(var(--c-accent)); background: rgb(var(--c-accent) / .04); }
+.subject-card:hover .subject-chevron { transform: translateX(3px); }
+.subject-chevron { transition: transform .35s var(--glide); }
+
 /* Alvéole de QCM (kinetics: checkbox-draw + choice-chips) */
 .bubble {
   width: 2rem; height: 2rem; border-radius: 9999px; border: 2px solid rgb(var(--c-accent) / 0.55);
@@ -98,18 +139,9 @@ body:has(.sheet) { background: rgb(238 240 247); }
 .bubble.is-ok .tick-svg, .bubble.is-ko .tick-svg { opacity: 1; }
 .bubble.is-ok .tick, .bubble.is-ko .tick { stroke-dashoffset: 0; }
 
-/* Rail d'onglets étagés (tranche de la copie) */
-.tab-rail { display: none; flex-direction: column; gap: 4px; align-items: flex-start; }
-@media (min-width: 768px) { .tab-rail { display: flex; } }
-.tab-rail a {
-  display: flex; align-items: center; width: 3.25rem; padding-inline: .5rem; transform: translateX(-1rem); border-radius: 0 .5rem .5rem 0;
-  background: rgb(var(--c-accent) / .12); color: rgb(var(--c-accent)); font-size: .75rem; font-weight: 700;
-  transition: transform .35s var(--glide), background .2s ease, color .2s ease;
-}
-.tab-rail a:hover, .tab-rail a:focus-visible, .tab-rail a.is-current { transform: translateX(0); background: rgb(var(--c-accent)); color: rgb(var(--c-bg)); }
 
 @media (prefers-reduced-motion: reduce) {
-  .bubble, .bubble .tick, .tab-rail a { transition-duration: 0.01ms !important; }
+  .bubble, .bubble .tick, .home-rise, .subject-card { transition-duration: 0.01ms !important; }
   .bubble.is-on { transform: none; }
 }
 
