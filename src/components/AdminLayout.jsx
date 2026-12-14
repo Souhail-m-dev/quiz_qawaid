@@ -2,6 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { NavLink, Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
 import { useAuth, roleLabel } from '../lib/useAuth.js';
+import { useTenantBranding } from '../lib/useTenantBranding.js';
+import { TENANT_HOST } from '../lib/tenantHost.js';
+import { INSTITUTES } from '../config/institutes.js';
 
 const ic = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
 const IconGrid = (p) => (<svg {...ic} {...p}><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>);
@@ -20,6 +23,8 @@ const IconClose = (p) => (<svg {...ic} {...p}><path d="M18 6 6 18" /><path d="M6
 export default function AdminLayout() {
   const [open, setOpen] = useState(false);
   const { isAdmin, isContentManager, isPlatformAdmin, role, session } = useAuth();
+  const branding = useTenantBranding();
+  const logo = branding?.logo_url || INSTITUTES[TENANT_HOST]?.logo;
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -87,7 +92,7 @@ export default function AdminLayout() {
       </header>
 
       {/* Voile mobile */}
-      {open && <div className="fixed inset-0 z-40 bg-black/60 lg:hidden" onClick={() => setOpen(false)} />}
+      {open && <div className="fixed inset-0 z-40 bg-white/50 lg:hidden" onClick={() => setOpen(false)} />}
 
       {/* Barre latérale */}
       <aside
@@ -96,10 +101,12 @@ export default function AdminLayout() {
         }`}
       >
         <div className="h-16 flex items-center gap-3 px-5 border-b border-accent/15">
-          <div className="w-9 h-9 rounded-lg bg-accent/15 border border-accent/30 flex items-center justify-center text-accent font-display">ق</div>
-          <div className="leading-tight">
-            <p className="title-display text-sm">Al-Qawā'id</p>
-            <p className="text-[10px] text-muted uppercase tracking-widest">Centre d'examens</p>
+          {logo
+            ? <img src={logo} alt="" className="h-10 w-10 shrink-0 object-contain mix-blend-multiply" />
+            : <div className="w-9 h-9 rounded-lg bg-accent/15 border border-accent/30 flex items-center justify-center text-accent font-display">ق</div>}
+          <div className="leading-tight min-w-0">
+            <p className="title-display text-sm truncate">{branding?.name || "Al-Qawā'id"}</p>
+            <p className="text-xs text-muted">Administration</p>
           </div>
           <button className="ml-auto lg:hidden icon-btn" onClick={() => setOpen(false)} aria-label="Fermer le menu"><IconClose /></button>
         </div>

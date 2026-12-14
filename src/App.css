@@ -92,6 +92,7 @@ body:has(.sheet) { background: rgb(238 240 247); }
   --c-graphite: 35 31 32;
   --c-orn: 150 120 60;
 }
+body:has(.sheet) { background-image: none; }
 body:has(.theme-abou) { background: rgb(247 243 233); }
 body:has(.theme-miloud) { background: rgb(243 245 240); }
 
@@ -263,6 +264,8 @@ body {
 
 /* Scrollbar */
 html:has(.sheet) { scrollbar-color: rgb(89 96 119 / .6) rgb(238 240 247); }
+html:has(.theme-abou) { scrollbar-color: rgb(98 92 82 / .6) rgb(247 243 233); }
+html:has(.theme-miloud) { scrollbar-color: rgb(84 94 88 / .6) rgb(243 245 240); }
 ::-webkit-scrollbar {
   width: 8px;
 }
