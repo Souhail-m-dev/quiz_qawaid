@@ -7,7 +7,7 @@ const t = (name, fn) => { fn(); pass += 1; console.log('  ✓', name); };
 
 const row = (o) => ({
   matiere_id: 'm1', matiere_name: 'Hisnul Mouslim',
-  course_id: null, course_number: null, course_title: null,
+  course_id: null, course_number: null, course_title: null, course_question_count: null,
   exam_id: null, exam_slug: null, exam_title: null,
   candidate_id: null, score: null, total: null,
   started_at: null, submitted_at: null, graded_at: null, answers: null,
@@ -40,6 +40,18 @@ t('cours sans examen: cours listé, aucun examen', () => {
   assert.equal(m.courses[0].title, 'Cours 1');
   assert.deepEqual(m.courses[0].exams, []);
   assert.equal(m.stats.exams, 0);
+});
+
+t('cours avec quiz de révision: questionCount porté sur le cours', () => {
+  const [m] = groupProgress([
+    row({ course_id: 'c1', course_number: 1, course_title: 'Cours 1', course_question_count: 12 })
+  ]);
+  assert.equal(m.courses[0].questionCount, 12);
+});
+
+t('cours sans quiz de révision: questionCount à 0, pas null', () => {
+  const [m] = groupProgress([row({ course_id: 'c1', course_title: 'Cours 1' })]);
+  assert.equal(m.courses[0].questionCount, 0);
 });
 
 t('examen non passé: état none, pas compté comme passé', () => {

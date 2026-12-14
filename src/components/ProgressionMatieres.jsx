@@ -34,8 +34,21 @@ export default function ProgressionMatieres({ rows, canTake = false, emptyLabel 
                     {c.number != null && <span className="text-muted mr-2">#{c.number}</span>}
                     {c.title}
                   </span>
+                  {c.questionCount > 0 && (
+                    canTake ? (
+                      <Link to={`/revision?course=${c.id}`} className="btn-secondary text-xs px-3 py-1.5">
+                        Réviser · {c.questionCount} question{c.questionCount > 1 ? 's' : ''}
+                      </Link>
+                    ) : (
+                      <span className="text-[10px] text-accent uppercase tracking-widest">
+                        {c.questionCount} question{c.questionCount > 1 ? 's' : ''} de révision
+                      </span>
+                    )
+                  )}
                   {c.exams.length === 0 ? (
-                    <span className="text-[10px] text-muted uppercase tracking-widest">Pas d'examen</span>
+                    c.questionCount === 0 && (
+                      <span className="text-[10px] text-muted uppercase tracking-widest">Pas encore d'examen</span>
+                    )
                   ) : (
                     c.exams.map((e) => <ExamCell key={e.id} exam={e} canTake={canTake} />)
                   )}

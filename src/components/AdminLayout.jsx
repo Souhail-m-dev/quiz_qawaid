@@ -80,7 +80,7 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen">
       {/* Barre supérieure mobile */}
-      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 h-14 bg-surface/90 backdrop-blur border-b border-accent/20">
+      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 h-14 bg-bg/90 backdrop-blur border-b border-accent/15">
         <button onClick={() => setOpen(true)} className="icon-btn" aria-label="Ouvrir le menu"><IconMenu /></button>
         <span className="title-display text-sm">Administration</span>
         <span className="w-8" />
@@ -91,11 +91,11 @@ export default function AdminLayout() {
 
       {/* Barre latérale */}
       <aside
-        className={`fixed z-50 inset-y-0 left-0 w-64 bg-surface border-r border-accent/20 flex flex-col transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed z-50 inset-y-0 left-0 w-72 bg-surface border-r border-accent/15 flex flex-col transition-transform duration-300 lg:translate-x-0 ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="h-16 flex items-center gap-3 px-5 border-b border-accent/20">
+        <div className="h-16 flex items-center gap-3 px-5 border-b border-accent/15">
           <div className="w-9 h-9 rounded-lg bg-accent/15 border border-accent/30 flex items-center justify-center text-accent font-display">ق</div>
           <div className="leading-tight">
             <p className="title-display text-sm">Al-Qawā'id</p>
@@ -104,7 +104,7 @@ export default function AdminLayout() {
           <button className="ml-auto lg:hidden icon-btn" onClick={() => setOpen(false)} aria-label="Fermer le menu"><IconClose /></button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto p-3 space-y-1">
+        <nav className="flex-1 overflow-y-auto p-4 space-y-1">
           {isContentManager && (
             <Link
               to="/admin/exams/new"
@@ -142,7 +142,7 @@ export default function AdminLayout() {
       </aside>
 
       {/* Contenu */}
-      <main className="lg:pl-64 min-h-screen">
+      <main className="lg:pl-72 min-h-screen">
         <Outlet />
       </main>
     </div>

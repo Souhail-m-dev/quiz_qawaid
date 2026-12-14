@@ -31,12 +31,12 @@ export default function StudentDashboard() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
+    <div className="page-shell max-w-4xl">
       <ExamBrand />
 
-      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-8">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-8 pb-6 border-b border-accent/15">
         <div>
-          <h1 className="title-display text-xl">{me?.full_name || 'Mon parcours'}</h1>
+          <h1 className="title-display text-xl sm:text-2xl">{me?.full_name || 'Mon parcours'}</h1>
           <p className="text-[10px] text-muted uppercase tracking-widest mt-1">
             {me?.email}
             {me?.class_name && <span className="text-accent"> · {me.class_name}</span>}

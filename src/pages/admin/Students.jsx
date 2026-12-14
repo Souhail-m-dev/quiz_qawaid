@@ -81,26 +81,29 @@ export default function Students() {
   if (loading) return <p className="text-muted p-10">Chargement…</p>;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <h1 className="title-display text-2xl">Élèves</h1>
+    <div className="page-shell">
+      <div className="page-header">
+        <div>
+          <h1 className="title-display">Élèves</h1>
+          <p className="text-sm text-muted mt-2">Validez les inscriptions et organisez l’accès aux contenus.</p>
+        </div>
         <Link to="/admin" className="btn-secondary">← Retour</Link>
       </div>
 
-      <p className="text-xs text-muted mb-4">
+      <p className="max-w-3xl text-sm text-muted mb-6 leading-relaxed">
         Les élèves s'inscrivent seuls depuis <span className="text-accent">/eleve/inscription</span>.
         Validez l'inscription, puis rattachez l'élève à une <Link to="/admin/classes" className="text-accent underline">classe</Link> :
         il accède aux matières de sa classe, et donc à leurs cours et examens. Les matières cochées
         ici s'ajoutent à celles de la classe.
       </p>
 
-      <div className="flex gap-2 mb-4 flex-wrap">
+      <div className="flex gap-1 mb-5 flex-wrap border-b border-accent/15 pb-2">
         {TABS.map((s) => (
           <button
             key={s}
             type="button"
             onClick={() => setTab(s)}
-            className={`px-3 py-1.5 rounded text-xs uppercase tracking-widest transition ${
+            className={`min-h-10 px-3 rounded-lg text-xs font-semibold uppercase tracking-[0.1em] transition ${
               tab === s ? 'bg-accent/15 text-accent' : 'text-muted hover:text-white hover:bg-white/5'
             }`}
           >
@@ -114,27 +117,27 @@ export default function Students() {
       {visible.length === 0 ? (
         <p className="text-muted italic">Aucun élève {STATUS_LABELS[tab].toLowerCase()}.</p>
       ) : (
-        <div className="card overflow-x-auto">
-          <table className="w-full text-sm">
+        <div className="card overflow-x-auto p-3 sm:p-5">
+          <table className="w-full min-w-[760px] text-sm">
             <thead>
               <tr className="text-left border-b border-accent/20 text-accent uppercase tracking-widest text-[10px]">
-                <th className="py-2 pr-3">Élève</th>
-                <th className="py-2 pr-3">Classe</th>
-                <th className="py-2 pr-3">Matières en plus</th>
-                <th className="py-2 pr-3">Résultats</th>
-                <th className="py-2 pr-3">Actions</th>
+                <th className="py-3 px-3">Élève</th>
+                <th className="py-3 px-3">Classe</th>
+                <th className="py-3 px-3">Matières en plus</th>
+                <th className="py-3 px-3">Résultats</th>
+                <th className="py-3 px-3">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-accent/10">
               {visible.map((r) => (
                 <tr key={r.id}>
-                  <td className="py-3 pr-3 align-top">
+                  <td className="py-4 px-3 align-top">
                     <Link to={`/admin/eleves/${r.id}`} className="text-white hover:text-accent transition">
                       {labelFor(r)}
                     </Link>
                     <p className="text-[10px] text-muted">{r.email}</p>
                   </td>
-                  <td className="py-3 pr-3 align-top">
+                  <td className="py-4 px-3 align-top">
                     <select
                       value={r.class_id || ''}
                       disabled={savingId === r.id}
@@ -145,7 +148,7 @@ export default function Students() {
                       {classesFor(r).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
                   </td>
-                  <td className="py-3 pr-3 align-top">
+                  <td className="py-4 px-3 align-top">
                     <div className="flex flex-wrap gap-1.5 max-w-xs">
                       {matieresFor(r).length === 0 ? (
                         <span className="text-[10px] text-muted">Aucune matière dans l'instance</span>
@@ -171,7 +174,7 @@ export default function Students() {
                       )}
                     </div>
                   </td>
-                  <td className="py-3 pr-3 align-top text-muted">
+                  <td className="py-4 px-3 align-top text-muted">
                     {r.exams_done > 0 ? (
                       <>
                         {r.exams_done} examen(s)
@@ -179,7 +182,7 @@ export default function Students() {
                       </>
                     ) : '—'}
                   </td>
-                  <td className="py-3 pr-3 align-top">
+                  <td className="py-4 px-3 align-top">
                     <div className="flex gap-2 flex-wrap">
                       {r.status !== 'approved' && (
                         <button

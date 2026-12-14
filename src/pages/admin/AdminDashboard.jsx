@@ -28,9 +28,12 @@ export default function AdminDashboard() {
   }, []);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8 sm:py-10">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
-        <h1 className="title-display text-xl sm:text-2xl">Tableau de bord</h1>
+    <div className="page-shell">
+      <div className="page-header">
+        <div>
+          <h1 className="title-display">Tableau de bord</h1>
+          <p className="text-sm text-muted mt-2">Suivez vos examens et les dernières participations.</p>
+        </div>
         {isContentManager && (
           <Link to="/admin/exams/new" className="btn-primary">+ Nouvel examen</Link>
         )}
@@ -38,7 +41,11 @@ export default function AdminDashboard() {
 
       {loading && <p className="text-muted">Chargement…</p>}
       {!loading && exams.length === 0 && (
-        <p className="text-muted italic">Aucun examen. Créez-en un pour commencer.</p>
+        <div className="card border-dashed text-center py-12">
+          <p className="title-display text-base mb-2">Votre espace est prêt</p>
+          <p className="text-sm text-muted max-w-md mx-auto">Créez votre premier examen pour commencer à recueillir des réponses et suivre les résultats.</p>
+          {isContentManager && <Link to="/admin/exams/new" className="btn-primary mt-6">Créer un examen</Link>}
+        </div>
       )}
 
       {!loading && exams.length > 0 && (
@@ -52,9 +59,9 @@ export default function AdminDashboard() {
               { label: 'Tentatives', value: totalAttempts }
             ];
             return cards.map((c) => (
-              <div key={c.label} className="card text-center py-4">
-                <div className="text-3xl font-bold text-white">{c.value}</div>
-                <div className="text-[10px] uppercase tracking-widest text-muted mt-1">{c.label}</div>
+              <div key={c.label} className="stat-card">
+                <div className="text-2xl font-semibold tabular-nums text-white">{c.value}</div>
+                <div className="text-[10px] uppercase tracking-[0.14em] text-muted mt-1">{c.label}</div>
               </div>
             ));
           })()}
@@ -63,26 +70,26 @@ export default function AdminDashboard() {
 
       <div className="grid gap-4">
         {exams.map((e) => (
-          <div key={e.id} className="card flex flex-wrap items-center justify-between gap-4">
-            <div>
+          <div key={e.id} className="card flex flex-wrap items-center justify-between gap-5">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-3 mb-1">
-                <h2 className="title-display text-lg">{e.title}</h2>
-                <span className={`text-[10px] uppercase tracking-widest px-2 py-0.5 rounded ${e.is_open ? 'bg-correct/20 text-correct' : 'bg-incorrect/20 text-incorrect'}`}>
+                <h2 className="font-display text-lg text-white truncate">{e.title}</h2>
+                <span className={`status-badge shrink-0 ${e.is_open ? 'bg-correct/15 text-correct' : 'bg-white/8 text-muted'}`}>
                   {e.is_open ? 'Ouvert' : 'Fermé'}
                 </span>
               </div>
-              <p className="text-xs text-muted">
-                /exam/{e.slug} · {Array.isArray(e.questions_snapshot) && e.questions_snapshot.length > 0
+              <p className="text-xs text-muted truncate">
+                {Array.isArray(e.questions_snapshot) && e.questions_snapshot.length > 0
                   ? e.questions_snapshot.length
                   : Array.isArray(e.question_ids) ? e.question_ids.length : 0} questions ·
                 {' '}{e.candidates?.[0]?.count ?? 0} inscrits ·
                 {' '}{e.attempts?.[0]?.count ?? 0} attempts
               </p>
-              <p className="text-xs text-muted mt-1">
-                Code d'acces: {e.access_code?.trim() ? <span className="font-mono text-white">{e.access_code}</span> : 'aucun (public)'}
+              <p className="text-[11px] text-muted mt-2">
+                Accès : {e.access_code?.trim() ? <span className="font-mono text-accent">code requis</span> : <span className="text-correct">public</span>}
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 shrink-0">
               {isContentManager && <Link to={`/admin/exams/${e.id}`} className="btn-secondary">Éditer</Link>}
               <Link to={`/admin/exams/${e.id}/stats`} className="btn-secondary">Stats</Link>
               <Link to={`/admin/exams/${e.id}/results`} className="btn-secondary">Résultats</Link>

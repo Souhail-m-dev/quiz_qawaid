@@ -79,7 +79,7 @@ export default function StudentSignup() {
             type="text"
             autoComplete="name"
             {...register('full_name', { required: 'Nom requis', minLength: { value: 2, message: '2 caractères minimum' } })}
-            className="w-full bg-bg/60 border border-accent/30 rounded px-3 py-2 text-white focus:border-accent outline-none"
+            className="field-control"
           />
           {errors.full_name && <p className="text-incorrect text-xs mt-1">{errors.full_name.message}</p>}
         </div>
@@ -89,7 +89,7 @@ export default function StudentSignup() {
             type="email"
             autoComplete="email"
             {...register('email', { required: 'Email requis' })}
-            className="w-full bg-bg/60 border border-accent/30 rounded px-3 py-2 text-white focus:border-accent outline-none"
+            className="field-control"
           />
           {errors.email && <p className="text-incorrect text-xs mt-1">{errors.email.message}</p>}
         </div>
@@ -99,7 +99,7 @@ export default function StudentSignup() {
             type="password"
             autoComplete="new-password"
             {...register('password', { required: 'Mot de passe requis', minLength: { value: 6, message: '6 caractères minimum' } })}
-            className="w-full bg-bg/60 border border-accent/30 rounded px-3 py-2 text-white focus:border-accent outline-none"
+            className="field-control"
           />
           {errors.password && <p className="text-incorrect text-xs mt-1">{errors.password.message}</p>}
         </div>

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase.js';
 import { TENANT_HOST } from '../../lib/tenantHost.js';
 import { selectQuestions, shuffle } from '../../utils/quizUtils.js';
@@ -22,11 +22,14 @@ const shapeQuestions = (rows) =>
 
 export default function QuizRoute() {
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const presetSubject = params.get('subject');
+  const presetCourseId = params.get('course');
   const [phase, setPhase] = useState('loading'); // loading|empty|matiere|accueil|quiz|resultats
   const [subjects, setSubjects] = useState([]);
   const [subject, setSubject] = useState(null);
   const [courses, setCourses] = useState([]);
+  const [fromCourseLink, setFromCourseLink] = useState(false);
 
   const [mode, setMode] = useState(null);
   const [coursId, setCoursId] = useState(null);
@@ -43,6 +46,22 @@ export default function QuizRoute() {
 
   useEffect(() => {
     (async () => {
+      // Lien direct depuis l'espace élève vers un cours précis (public ou
+      // réservé à sa classe) : on saute le sélecteur matière/cours et la RPC
+      // "by_host" (aveugle au contenu de classe, c'est voulu) — le contrôle
+      // d'accès est fait par quiz_questions_by_course elle-même.
+      if (presetCourseId) {
+        setFromCourseLink(true);
+        const { data, error } = await supabase.rpc('quiz_questions_by_course', {
+          p_course_id: presetCourseId,
+          p_host: HOST
+        });
+        if (error || !data || data.length === 0) { setPhase('empty'); return; }
+        setCoursId(presetCourseId);
+        startQuiz(shuffle(shapeQuestions(data)), 'cours', presetCourseId);
+        return;
+      }
+
       const { data } = await supabase.rpc('quiz_subjects_by_host', { p_host: HOST });
       const subs = data || [];
       setSubjects(subs);
@@ -61,7 +80,8 @@ export default function QuizRoute() {
       }
       setPhase('matiere');
     })();
-  }, [loadCourses, presetSubject]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loadCourses, presetSubject, presetCourseId]);
 
   const startQuiz = (qs, m, cId = null) => {
     if (!qs.length) return;
@@ -76,14 +96,14 @@ export default function QuizRoute() {
   };
 
   const demarrerCours = async (cId) => {
-    const { data } = await supabase.rpc('quiz_questions_by_course', { p_course_id: cId });
+    const { data } = await supabase.rpc('quiz_questions_by_course', { p_course_id: cId, p_host: HOST });
     startQuiz(shuffle(shapeQuestions(data)), 'cours', cId);
   };
 
   const demarrerComplet = async () => {
     const all = [];
     for (const c of courses) {
-      const { data } = await supabase.rpc('quiz_questions_by_course', { p_course_id: c.id });
+      const { data } = await supabase.rpc('quiz_questions_by_course', { p_course_id: c.id, p_host: HOST });
       all.push(...shapeQuestions(data));
     }
     const data = { meta: { difficultyDistributionPerQuiz: { facile: 10, moyenne: 10, difficile: 10 } }, cours: [{ questions: all }] };
@@ -115,6 +135,9 @@ export default function QuizRoute() {
   };
 
   const retourAccueil = () => {
+    // Venu d'un lien direct (/eleve) plutôt que du sélecteur matière/cours:
+    // il n'y a pas d'accueil "matière" à afficher, on repart d'où on vient.
+    if (fromCourseLink) { navigate('/eleve'); return; }
     setPhase('accueil');
     setQuestions([]);
     setIndex(0);

@@ -39,7 +39,13 @@ export function groupProgress(rows) {
     const ckey = `${r.matiere_id}:${r.course_id}`;
     let c = byCourse.get(ckey);
     if (!c) {
-      c = { id: r.course_id, number: r.course_number, title: r.course_title, exams: [] };
+      c = {
+        id: r.course_id,
+        number: r.course_number,
+        title: r.course_title,
+        questionCount: Number(r.course_question_count) || 0,
+        exams: []
+      };
       byCourse.set(ckey, c);
       m.courses.push(c);
     }
