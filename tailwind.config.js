@@ -4,29 +4,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: '#1A1F2C',
-          light: '#252B3B'
-        },
-        accent: {
-          DEFAULT: '#C5A059',
-          light: '#D4AF37'
-        },
-        bg: '#101827',
-        surface: '#1A1F2C',
-        beige: '#E6DFD1',
-        white: '#F9FAFB',
-        ink: '#F9FAFB',
-        muted: '#9CA3AF',
-        correct: '#10B981',
-        incorrect: '#EF4444',
-        facile: '#10B981',
-        moyenne: '#F59E0B',
-        difficile: '#EF4444'
+        // Couleurs pilotées par variables CSS (App.css): sombre par défaut (admin),
+        // clair dans la portée .sheet (surfaces publiques).
+        primary: { DEFAULT: 'rgb(var(--c-primary) / <alpha-value>)', light: 'rgb(var(--c-primary-light) / <alpha-value>)' },
+        accent: { DEFAULT: 'rgb(var(--c-accent) / <alpha-value>)', light: 'rgb(var(--c-accent-light) / <alpha-value>)' },
+        bg: 'rgb(var(--c-bg) / <alpha-value>)',
+        surface: 'rgb(var(--c-surface) / <alpha-value>)',
+        beige: 'rgb(var(--c-beige) / <alpha-value>)',
+        white: 'rgb(var(--c-white) / <alpha-value>)',
+        ink: 'rgb(var(--c-white) / <alpha-value>)',
+        muted: 'rgb(var(--c-muted) / <alpha-value>)',
+        correct: 'rgb(var(--c-correct) / <alpha-value>)',
+        incorrect: 'rgb(var(--c-incorrect) / <alpha-value>)',
+        facile: 'rgb(var(--c-correct) / <alpha-value>)',
+        moyenne: 'rgb(var(--c-moyenne) / <alpha-value>)',
+        difficile: 'rgb(var(--c-incorrect) / <alpha-value>)'
       },
       fontFamily: {
-        display: ['"Playfair Display"', 'serif'],
-        body: ['Montserrat', 'sans-serif'],
+        display: ['"Noto Serif"', '"Noto Serif Arabic"', 'serif'],
+        body: ['Manrope', 'sans-serif'],
         arabic: ['Amiri', 'serif']
       },
       boxShadow: {

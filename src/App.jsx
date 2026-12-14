@@ -1,7 +1,8 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { RequireAdmin, RequireContentManager, RequireStaff, RequirePlatformAdmin, RequireStudent } from './components/RequireRole.jsx';
 import AdminLayout from './components/AdminLayout.jsx';
+import PublicLayout from './components/PublicLayout.jsx';
 import AdminLogin from './pages/admin/AdminLogin.jsx';
 import AdminDashboard from './pages/admin/AdminDashboard.jsx';
 import ExamEditor from './pages/admin/ExamEditor.jsx';
@@ -31,26 +32,41 @@ import QuizRoute from './pages/revision/QuizRoute.jsx';
 import TenantHome from './pages/public/TenantHome.jsx';
 import MatierePage from './pages/public/MatierePage.jsx';
 
+// Pied de page des écrans sombres (admin, login, invitation). Les surfaces publiques ont le leur.
+function AdminFooter() {
+  const { pathname } = useLocation();
+  if (!/^\/(admin|invite)/.test(pathname)) return null;
+  return (
+    <footer className="text-center py-10 opacity-40">
+      <p className="text-[10px] text-accent uppercase tracking-[0.4em]">
+        Plateforme d'Examens • Propulsé par Quizz SaaS
+      </p>
+    </footer>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-bg">
         <Routes>
-          {/* Vitrine publique par domaine (tenant). /admin reste joignable par URL directe. */}
-          <Route path="/" element={<TenantHome />} />
-          <Route path="/m/:slug" element={<MatierePage />} />
+          <Route element={<PublicLayout />}>
+            {/* Vitrine publique par domaine (tenant). /admin reste joignable par URL directe. */}
+            <Route path="/" element={<TenantHome />} />
+            <Route path="/m/:slug" element={<MatierePage />} />
 
-          <Route path="/revision" element={<QuizRoute />} />
+            <Route path="/revision" element={<QuizRoute />} />
 
-          <Route path="/exam/:slug" element={<ExamRegistration />} />
-          <Route path="/exam/:slug/instructions" element={<ExamInstructions />} />
-          <Route path="/exam/:slug/run" element={<ExamRun />} />
-          <Route path="/exam/:slug/done" element={<ExamDone />} />
+            <Route path="/exam/:slug" element={<ExamRegistration />} />
+            <Route path="/exam/:slug/instructions" element={<ExamInstructions />} />
+            <Route path="/exam/:slug/run" element={<ExamRun />} />
+            <Route path="/exam/:slug/done" element={<ExamDone />} />
 
-          {/* Espace élève: inscription libre, accès aux examens après validation admin. */}
-          <Route path="/eleve/inscription" element={<StudentSignup />} />
-          <Route path="/eleve/login" element={<StudentLogin />} />
-          <Route path="/eleve" element={<RequireStudent><StudentDashboard /></RequireStudent>} />
+            {/* Espace élève: inscription libre, accès aux examens après validation admin. */}
+            <Route path="/eleve/inscription" element={<StudentSignup />} />
+            <Route path="/eleve/login" element={<StudentLogin />} />
+            <Route path="/eleve" element={<RequireStudent><StudentDashboard /></RequireStudent>} />
+          </Route>
 
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/invite/:token" element={<InviteAccept />} />
@@ -87,12 +103,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
 
-        <footer className="text-center py-10 opacity-40">
-          <div className="w-8 h-[1px] bg-accent/30 mx-auto mb-4" />
-          <p className="text-[10px] text-accent uppercase tracking-[0.4em]">
-            Plateforme d'Examens • Propulsé par Quizz SaaS
-          </p>
-        </footer>
+        <AdminFooter />
       </div>
     </BrowserRouter>
   );

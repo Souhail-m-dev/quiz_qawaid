@@ -29,27 +29,27 @@ export default function ResultatsFinaux({ questions, reponses, onRejouer, onAccu
   return (
     <div className="max-w-2xl mx-auto px-4 py-8 sm:py-14">
       <div className="text-center mb-10">
-        <div className="title-display text-5xl sm:text-6xl text-white mb-2">
+        <div className="font-display text-6xl sm:text-7xl font-semibold text-white mb-2 tabular-nums">
           {score} <span className="text-accent text-2xl">/ {total}</span>
         </div>
-        <div className={`mt-4 inline-block border-2 rounded-sm px-6 py-2 text-xs font-bold uppercase tracking-[0.2em] ${TON_CLS[mention.ton]}`}>
+        <div className={`mt-4 inline-block border-2 rounded-md px-6 py-2 text-base font-semibold ${TON_CLS[mention.ton]}`}>
           {mention.libelle}
         </div>
-        <p className="text-sm text-muted mt-4 italic tracking-wide">{mention.sousTitre}</p>
+        <p className="text-base text-muted mt-4">{mention.sousTitre}</p>
       </div>
 
-      <div className="card mb-6 border-accent/10">
-        <h3 className="title-display text-sm mb-4 tracking-[0.2em]">Bilan par difficulté</h3>
+      <div className="card mb-6">
+        <h3 className="title-display text-lg mb-4">Bilan par difficulté</h3>
         <ul className="space-y-3">
           {['facile', 'moyenne', 'difficile'].map((lvl) => {
             const b = buckets[lvl];
             if (b.total === 0) return null;
             return (
-              <li key={lvl} className="flex items-center justify-between text-sm py-2 border-b border-white/5 last:border-0">
-                <span className={`px-3 py-1 rounded-sm text-[10px] font-bold uppercase tracking-widest border border-current ${BADGE_DIFF[lvl]}`}>
+              <li key={lvl} className="flex items-center justify-between text-sm py-2 ">
+                <span className={`px-3 py-1 rounded-md text-sm font-semibold capitalize ${BADGE_DIFF[lvl]}`}>
                   {lvl}
                 </span>
-                <span className="font-bold text-white tracking-widest">{b.ok} <span className="text-muted mx-1">/</span> {b.total}</span>
+                <span className="font-semibold text-white tabular-nums">{b.ok} <span className="text-muted mx-1">/</span> {b.total}</span>
               </li>
             );
           })}
@@ -57,37 +57,36 @@ export default function ResultatsFinaux({ questions, reponses, onRejouer, onAccu
       </div>
 
       {ratees.length > 0 && (
-        <div className="card mb-8 border-accent/10">
+        <div className="card mb-8">
           <button
             type="button"
             onClick={() => setOuverte((v) => !v)}
             className="w-full flex items-center justify-between text-left group"
             aria-expanded={ouverte}
           >
-            <h3 className="title-display text-sm tracking-[0.2em]">
+            <h3 className="title-display text-lg">
               Points à consolider ({ratees.length})
             </h3>
-            <span className="text-accent text-2xl transition-transform duration-300 group-hover:scale-110" aria-hidden>{ouverte ? '−' : '+'}</span>
+            <svg className="w-5 h-5 text-accent transition-transform duration-300" style={{ transform: ouverte ? 'rotate(180deg)' : 'none', transitionTimingFunction: 'var(--spring)' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
           </button>
 
           {ouverte && (
             <ul className="mt-6 space-y-6">
               {ratees.map(({ q, r }) => (
-                <li key={q.id} className="relative pl-5 border-l border-accent/20">
-                  <div className="absolute top-0 left-0 w-[2px] h-4 bg-accent/40" />
-                  <p className="font-medium text-white text-sm leading-relaxed">{q.question}</p>
+                <li key={q.id}>
+                  <p className="font-medium text-white text-base leading-relaxed">{q.question}</p>
                   <div className="mt-3 space-y-2">
                     {r?.reponseChoisie != null && (
-                      <p className="text-[11px] text-incorrect uppercase tracking-wider font-bold">
-                        Votre choix : <span className="opacity-80 italic font-normal normal-case">{q.options[r.reponseChoisie]}</span>
+                      <p className="text-sm text-incorrect font-semibold">
+                        Votre choix : <span className="font-normal">{q.options[r.reponseChoisie]}</span>
                       </p>
                     )}
-                    <p className="text-[11px] text-correct uppercase tracking-wider font-bold">
-                      Réponse correcte : <span className="opacity-80 italic font-normal normal-case">{q.options[q.reponseCorrecte]}</span>
+                    <p className="text-sm text-correct font-semibold">
+                      Réponse correcte : <span className="font-normal">{q.options[q.reponseCorrecte]}</span>
                     </p>
                   </div>
                   {q.justification && (
-                    <div className="mt-3 p-3 bg-white/5 rounded text-[11px] text-muted leading-relaxed italic border-l-2 border-accent/10">
+                    <div className="mt-3 p-3 bg-accent/5 rounded-md text-sm text-muted leading-relaxed">
                       {q.justification}
                     </div>
                   )}

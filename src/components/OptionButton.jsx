@@ -2,6 +2,7 @@ import React from 'react';
 
 const LETTRES = ['A', 'B', 'C', 'D'];
 
+// Une alvéole de la feuille de QCM : on coche, la marque est tenue jusqu'à la validation.
 export default function OptionButton({
   index,
   texte,
@@ -11,24 +12,15 @@ export default function OptionButton({
   estChoisie,
   onClick
 }) {
-  let classes =
-    'w-full text-left rounded-lg border px-4 py-3 sm:py-4 transition-all duration-300 flex items-start gap-4 group ';
+  const etat = valide
+    ? estCorrecte ? 'is-ok' : estChoisie ? 'is-ko' : ''
+    : selectionne ? 'is-on' : '';
 
-  if (!valide) {
-    classes += selectionne
-      ? 'border-accent bg-accent/10 shadow-gold'
-      : 'border-white/10 bg-surface/50 hover:border-accent/40 hover:bg-surface/80';
-  } else if (estCorrecte) {
-    classes += 'border-correct bg-correct/10 shadow-[0_0_15px_rgba(16,185,129,0.2)]';
-  } else if (estChoisie) {
-    classes += 'border-incorrect bg-incorrect/10';
-  } else {
-    classes += 'border-white/5 bg-surface/30 opacity-50';
-  }
-
-  let icone = null;
-  if (valide && estCorrecte) icone = <span className="text-correct" aria-hidden>✓</span>;
-  else if (valide && estChoisie) icone = <span className="text-incorrect" aria-hidden>✗</span>;
+  let ligne = 'w-full text-left rounded-lg px-4 py-3 sm:py-4 flex items-center gap-4 transition-colors duration-200 ';
+  if (!valide) ligne += selectionne ? 'bg-accent/10' : 'bg-surface hover:bg-accent/5';
+  else if (estCorrecte) ligne += 'bg-correct/10';
+  else if (estChoisie) ligne += 'bg-incorrect/10';
+  else ligne += 'bg-surface opacity-60';
 
   return (
     <button
@@ -38,23 +30,17 @@ export default function OptionButton({
       aria-label={`Réponse ${LETTRES[index]} : ${texte}`}
       role="radio"
       aria-checked={selectionne}
-      className={classes}
+      className={ligne}
     >
-      <span
-        className={`shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-sm text-xs font-bold transition-colors duration-300 ${
-          valide && estCorrecte
-            ? 'bg-correct text-bg'
-            : valide && estChoisie
-            ? 'bg-incorrect text-white'
-            : selectionne
-            ? 'bg-accent text-bg'
-            : 'bg-white/10 text-accent group-hover:bg-accent group-hover:text-bg'
-        }`}
-      >
-        {LETTRES[index]}
+      <span className={`bubble ${etat}`} aria-hidden>
+        <span className="bubble-letter">{LETTRES[index]}</span>
+        <svg className="tick-svg" viewBox="0 0 24 24" width="16" height="16">
+          <path className="tick" d="M5 12.5 L10 17.5 L19 7" />
+        </svg>
       </span>
-      <span className="flex-1 text-sm sm:text-base text-white/90 group-hover:text-white leading-relaxed font-medium">{texte}</span>
-      {icone && <span className="text-lg animate-in zoom-in duration-300">{icone}</span>}
+      <span className="flex-1 text-base text-white leading-relaxed">{texte}</span>
+      {valide && estCorrecte && <span className="text-sm font-semibold text-correct">Bonne réponse</span>}
+      {valide && !estCorrecte && estChoisie && <span className="text-sm font-semibold text-incorrect">Votre choix</span>}
     </button>
   );
 }

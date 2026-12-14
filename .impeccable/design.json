@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T00:00:00Z",
+  "title": "Design System: Al-Qawā'id (surfaces publiques)",
+  "extensions": {
+    "colorMeta": {
+      "ink-navy": { "role": "primary", "displayName": "Encre marine", "canonical": "#1F2A5C", "tonalRamp": ["#0B0F22", "#121A3D", "#1F2A5C", "#2F3E82", "#5A68A8", "#8791C4", "#BAC0DE", "#E3E6F2"] },
+      "ink-navy-light": { "role": "primary", "displayName": "Encre claire", "canonical": "#2F3E82", "tonalRamp": ["#121A3D", "#1F2A5C", "#2F3E82", "#4556A0", "#6F7DBB", "#98A2D0", "#C3C9E3", "#E6E9F4"] },
+      "copy-paper": { "role": "neutral", "displayName": "Papier de copie", "canonical": "#EEF0F7", "tonalRamp": ["#585B66", "#7C8090", "#A0A5B8", "#BEC3D6", "#D3D7E7", "#E3E6F2", "#EEF0F7", "#F7F8FC"] },
+      "sheet-white": { "role": "neutral", "displayName": "Feuille", "canonical": "#FCFCFE", "tonalRamp": ["#8E8F99", "#B0B1BD", "#CBCCD8", "#DEDFEA", "#EBECF4", "#F4F4F9", "#FAFAFD", "#FCFCFE"] },
+      "text-ink": { "role": "neutral", "displayName": "Encre de texte", "canonical": "#1F2433", "tonalRamp": ["#0A0C12", "#12151F", "#1F2433", "#394057", "#5A627C", "#848BA3", "#B4B9CB", "#E1E3EB"] },
+      "muted-pencil": { "role": "neutral", "displayName": "Crayon estompé", "canonical": "#596077", "tonalRamp": ["#1F2330", "#323747", "#454B5F", "#596077", "#7A8197", "#9CA2B5", "#C0C4D1", "#E3E5EB"] },
+      "graphite": { "role": "neutral", "displayName": "Graphite", "canonical": "#2B2D33", "tonalRamp": ["#0E0F11", "#1A1B1F", "#2B2D33", "#41444C", "#5E626C", "#868A94", "#B3B6BD", "#E0E1E4"] },
+      "correct-green": { "role": "semantic", "displayName": "Vert correct", "canonical": "#0F7B4F", "tonalRamp": ["#04271A", "#084A30", "#0F7B4F", "#2A9A6C", "#5BB892", "#8DD0B4", "#BCE5D4", "#E2F4EC"] },
+      "incorrect-red": { "role": "semantic", "displayName": "Rouge faux", "canonical": "#B3261E", "tonalRamp": ["#3A0B08", "#6E1610", "#B3261E", "#D14C44", "#E27C76", "#EEA6A2", "#F6CDCB", "#FBEBEA"] },
+      "medium-amber": { "role": "semantic", "displayName": "Ambre moyenne", "canonical": "#965A00", "tonalRamp": ["#2F1C00", "#5A3600", "#965A00", "#BC7A12", "#D69B45", "#E6BC7C", "#F1D7B0", "#F9EEDB"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titre de page, casse normale, encre de l'institut." },
+      "title": { "displayName": "Title", "purpose": "Nom de matière, question, bilans." },
+      "body": { "displayName": "Body", "purpose": "Options, justifications, descriptions." },
+      "label": { "displayName": "Label", "purpose": "Méta, difficulté, états écrits. Plancher 13px." },
+      "arabic": { "displayName": "Arabic", "purpose": "Amiri / Noto Naskh, interligne 1.9, dès dir=rtl ou .font-arabic." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "spring", "value": "cubic-bezier(0.34, 1.56, 0.64, 1)", "purpose": "Alvéole cochée (échelle 1.1, 0.3s), chevron de bilan." },
+      { "name": "glide", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Tracé de la coche (0.32s) et glissement des onglets du rail (0.35s)." },
+      { "name": "progress-fill", "value": "0.7s ease-out", "purpose": "Remplissage de la barre de progression." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action principale en encre pleine, casse normale.",
+      "html": "<button class=\"ds-btn-primary\">Commencer</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:0;border-radius:6px;background:rgb(31 42 92);color:#EEF0F7;font:700 14px Manrope,sans-serif;cursor:pointer;transition:background .2s,transform .2s}.ds-btn-primary:hover{background:rgb(47 62 130)}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid rgb(31 42 92);outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Action secondaire au trait d'encre.",
+      "html": "<button class=\"ds-btn-secondary\">Espace élève</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid rgb(31 42 92 / .35);border-radius:6px;background:transparent;color:rgb(31 42 92);font:700 14px Manrope,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}.ds-btn-secondary:hover{background:rgb(31 42 92 / .1);border-color:rgb(31 42 92)}.ds-btn-secondary:focus-visible{outline:2px solid rgb(31 42 92);outline-offset:2px}"
+    },
+    {
+      "name": "Matière Row",
+      "kind": "card",
+      "refersTo": "sheet-row",
+      "description": "Ligne numérotée de la vitrine, trait d'encre fin, sans ombre.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-bubble\">1</span><span><span class=\"ds-row-title\">Hisnul Mouslim</span><span class=\"ds-row-meta\">2 examens · 12 cours de révision</span></span></a>",
+      "css": ".ds-row{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid rgb(31 42 92 / .22);border-radius:8px;background:#FCFCFE;color:#1F2433;text-decoration:none;transition:background .2s}.ds-row:hover{background:rgb(31 42 92 / .05)}.ds-row:hover .ds-row-title{color:rgb(31 42 92)}.ds-row:focus-visible{outline:2px solid rgb(31 42 92);outline-offset:2px}.ds-bubble{display:inline-grid;place-items:center;flex-shrink:0;width:32px;height:32px;border:2px solid rgb(31 42 92 / .55);border-radius:9999px;color:rgb(31 42 92);font:700 13px Manrope,sans-serif;font-variant-numeric:tabular-nums}.ds-row-title{display:block;font:600 20px 'Noto Serif',serif}.ds-row-meta{display:block;margin-top:4px;color:#596077;font:400 14px Manrope,sans-serif}"
+    },
+    {
+      "name": "QCM Bubble Option",
+      "kind": "custom",
+      "refersTo": "bubble-on",
+      "description": "Option à alvéole ; cochée = graphite avec coche tracée.",
+      "html": "<button class=\"ds-opt\"><span class=\"ds-b\">A</span><span>Option non cochée</span></button><button class=\"ds-opt ds-opt-on\"><span class=\"ds-b\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\"><path d=\"M5 12.5 L10 17.5 L19 7\"/></svg></span><span>Option cochée</span></button>",
+      "css": ".ds-opt{display:flex;align-items:center;gap:16px;width:100%;margin-bottom:12px;padding:14px 16px;border:0;border-radius:8px;background:#FCFCFE;color:#1F2433;font:400 16px Manrope,sans-serif;text-align:left;cursor:pointer;transition:background .2s}.ds-opt:hover{background:rgb(31 42 92 / .05)}.ds-opt:focus-visible{outline:2px solid rgb(31 42 92);outline-offset:2px}.ds-b{display:inline-grid;place-items:center;flex-shrink:0;width:32px;height:32px;border:2px solid rgb(31 42 92 / .55);border-radius:9999px;color:rgb(31 42 92);font:700 13px Manrope,sans-serif;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}.ds-b svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .32s cubic-bezier(.16,1,.3,1) .05s}.ds-opt-on{background:rgb(31 42 92 / .1)}.ds-opt-on .ds-b{background:#2B2D33;border-color:#2B2D33;color:#EEF0F7;transform:scale(1.1)}.ds-opt-on .ds-b svg{stroke-dashoffset:0}"
+    },
+    {
+      "name": "Tab Rail",
+      "kind": "nav",
+      "refersTo": "tab-rail-tab",
+      "description": "Onglets étagés sur la tranche, un par matière, hauteur selon l'étendue.",
+      "html": "<nav class=\"ds-rail\"><a href=\"#\" style=\"height:4rem\">1</a><a href=\"#\" style=\"height:2.75rem\">2</a><a href=\"#\" style=\"height:3.5rem\">3</a></nav>",
+      "css": ".ds-rail{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.ds-rail a{display:flex;align-items:center;width:52px;padding-inline:8px;transform:translateX(-16px);border-radius:0 8px 8px 0;background:rgb(31 42 92 / .12);color:rgb(31 42 92);font:700 12px Manrope,sans-serif;text-decoration:none;transition:transform .35s cubic-bezier(.16,1,.3,1),background .2s,color .2s}.ds-rail a:hover,.ds-rail a:focus-visible{transform:translateX(0);background:rgb(31 42 92);color:#EEF0F7;outline:none}"
+    },
+    {
+      "name": "Feedback Panel",
+      "kind": "card",
+      "refersTo": "bubble-ok",
+      "description": "Correction écrite, ton sémantique à 5 %.",
+      "html": "<div class=\"ds-fb\"><div class=\"ds-fb-t\">Bonne réponse</div><p>La justification apparaît ici.</p></div>",
+      "css": ".ds-fb{padding:20px;border:1px solid rgb(15 123 79 / .3);border-radius:8px;background:rgb(15 123 79 / .05);color:#1F2433;font:400 16px/1.6 Manrope,sans-serif}.ds-fb-t{margin-bottom:12px;color:rgb(15 123 79);font:600 18px 'Noto Serif',serif}.ds-fb p{margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La feuille de QCM",
+    "overview": "Le parcours élève est la copie à cocher qu'il connaît : papier de copie blanc froid, encre de l'institut pour tout ce qui est structure, crayon graphite pour la réponse tenue. Chaque institut imprime la même feuille avec son encre : --c-accent est le seul réglage par tenant (marine par défaut, posé inline par PublicLayout depuis tenants.accent_color).\n\nLa densité est calme et lisible : lignes pleines détachées du papier par un trait d'encre fin, numéros tabulaires, grand corps pour le texte et surtout pour l'arabe. Le mouvement vient de kinetics.colorion.co : ressorts et glissements courts qui confirment un geste (cocher, ouvrir), jamais décoratifs.",
+    "keyCharacteristics": [
+      "Papier froid (#EEF0F7) + feuille (#FCFCFE), encre par institut, graphite pour la sélection.",
+      "Alvéoles rondes numérotées ou lettrées ; coche dessinée au trait.",
+      "Rail d'onglets étagés sur la tranche (≥768px), hauteur proportionnelle à l'étendue de la matière.",
+      "Repères d'enregistrement carrés (14px, encre) aux deux coins hauts de main.",
+      "Aucune ombre, aucun flou : la profondeur est un trait et un ton."
+    ],
+    "rules": [
+      { "name": "The Own Ink Rule", "body": "Dans .sheet, une couleur d'institut = --c-accent ; ne jamais coder une teinte de marque en dur. Tout accent passe par les jetons Tailwind (accent, primary).", "section": "colors" },
+      { "name": "The Graphite Hold Rule", "body": "La réponse choisie avant validation est graphite, pas encre : l'encre structure, le crayon coche.", "section": "colors" },
+      { "name": "The Plain Case Rule", "body": "Pas de capitales espacées dans la feuille : .sheet annule uppercase et tracking-*. Phrase normale, lisible en français et en arabe.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Les chiffres sont tabulaires dans toute la portée (font-variant-numeric).", "section": "typography" },
+      { "name": "The Hairline Rule", "body": "Une ligne se détache du papier par un trait d'encre fin, jamais par une ombre.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do passer par les jetons Tailwind (bg-surface, text-accent, text-muted, text-correct, text-incorrect) : ils basculent d'eux-mêmes entre admin et .sheet.",
+      "Do envelopper toute surface publique dans PublicLayout pour obtenir la portée .sheet et l'encre du tenant.",
+      "Do écrire l'état (« Bonne réponse », « Votre choix ») en plus de la couleur.",
+      "Do garder 44px minimum pour les cibles, 13px minimum pour le texte, Amiri à 1.9 pour l'arabe.",
+      "Do dessiner le mouvement avec --spring / --glide et respecter prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't utiliser le or, les ombres shadow-gold/card, le flou ou le motif de losanges dans la portée publique : ils sont du thème admin.",
+      "Don't coder une couleur d'institut en dur ; l'encre est --c-accent.",
+      "Don't utiliser les capitales espacées ni du texte sous 13px.",
+      "Don't colorer la sélection non validée en encre : elle est graphite.",
+      "Don't étendre ces tokens au thème admin ; il reste le défaut de :root."
+    ]
+  }
+}

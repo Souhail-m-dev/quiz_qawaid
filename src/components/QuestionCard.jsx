@@ -32,13 +32,11 @@ export default function QuestionCard({
       exit={{ opacity: 0, y: -10 }}
       className="card relative overflow-hidden"
     >
-      <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
-      
       <div className="flex items-center justify-between mb-6">
-        <span className="text-[10px] font-bold text-accent uppercase tracking-[0.2em]">
-          Unité {question.coursId} <span className="text-muted mx-1">•</span> Q{numero}
+        <span className="text-sm font-semibold text-muted tabular-nums">
+          {numero}{total ? ` / ${total}` : ''}
         </span>
-        <span className={`text-[9px] font-bold px-3 py-1 rounded-sm border border-current uppercase tracking-widest ${badge.cls}`}>
+        <span className={`text-sm font-semibold ${badge.cls}`}>
           {badge.label}
         </span>
       </div>

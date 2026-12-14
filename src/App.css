@@ -3,17 +3,114 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #1A1F2C;
-  --color-primary-light: #252B3B;
   --color-accent: #C5A059;
   --color-accent-light: #D4AF37;
   --color-bg: #101827;
-  --color-surface: #1A1F2C;
-  --color-beige: #E6DFD1;
   --color-text: #F9FAFB;
-  --color-text-muted: #9CA3AF;
-  --color-correct: #10B981;
-  --color-incorrect: #EF4444;
+
+  /* Triplets RGB lus par tailwind.config.js. Défaut = admin (sombre). */
+  --c-primary: 26 31 44;
+  --c-primary-light: 37 43 59;
+  --c-accent: 197 160 89;
+  --c-accent-light: 212 175 55;
+  --c-bg: 16 24 39;
+  --c-surface: 26 31 44;
+  --c-beige: 230 223 209;
+  --c-white: 249 250 251;
+  --c-muted: 156 163 175;
+  --c-correct: 16 185 129;
+  --c-incorrect: 239 68 68;
+  --c-moyenne: 245 158 11;
+
+  /* Mouvement (ressorts de kinetics.colorion.co) */
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --glide: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Feuille de QCM : surfaces publiques (vitrine, examen, révision, espace élève).
+   L'encre (--c-accent) est la couleur de l'institut ; défaut marine. */
+.sheet {
+  --c-primary: 31 42 92;
+  --c-primary-light: 47 62 130;
+  --c-accent: 31 42 92;
+  --c-accent-light: 47 62 130;
+  --c-bg: 238 240 247;
+  --c-surface: 252 252 254;
+  --c-white: 31 36 51;
+  --c-muted: 89 96 119;
+  --c-correct: 15 123 79;
+  --c-incorrect: 179 38 30;
+  --c-moyenne: 150 90 0;
+  --c-graphite: 43 45 51;
+  --color-accent: rgb(var(--c-accent));
+  min-height: 100vh;
+  background: rgb(var(--c-bg));
+  color: rgb(var(--c-white));
+  font-variant-numeric: tabular-nums;
+}
+body:has(.sheet) { background: rgb(238 240 247); }
+.sheet ::selection { background: rgb(var(--c-accent) / 0.2); color: rgb(var(--c-white)); }
+.sheet :focus-visible { outline-color: rgb(var(--c-accent)); }
+.sheet .card { @apply bg-surface backdrop-blur-none shadow-none border-accent/25 rounded-lg; }
+/* Lignes de la copie : un trait d'encre fin les détache du papier */
+.sheet .sheet-row { border: 1px solid rgb(var(--c-accent) / 0.22); }
+/* Logo de l'institut dans les deux coins hauts de la copie */
+.sheet main { position: relative; }
+.sheet-corner { position: absolute; top: 16px; height: 3.5rem; width: auto; max-width: 5rem; object-fit: contain; }
+.sheet-corner-l { left: 16px; }
+.sheet-corner-r { right: 16px; }
+@media (max-width: 767px) { .sheet-corner { height: 2.5rem; } }
+.sheet .btn-primary { @apply shadow-none normal-case tracking-normal text-sm rounded-md hover:shadow-none; }
+.sheet .btn-secondary { @apply normal-case tracking-normal text-sm rounded-md; }
+.sheet .title-display { @apply normal-case tracking-normal text-accent; }
+.sheet .field-label { @apply normal-case tracking-normal text-xs text-muted; }
+.sheet .field-control { @apply bg-surface text-white; }
+.sheet .ornament-border::after { display: none; }
+/* Pas de petites capitales espacées dans la feuille : phrase normale, lisible */
+.sheet .uppercase { text-transform: none; }
+.sheet [class*='tracking-'] { letter-spacing: normal; }
+.sheet [class*='text-[9px]'], .sheet [class*='text-[10px]'], .sheet [class*='text-[11px]'] { font-size: 0.8125rem; }
+/* Arabe : lisible et respecté, grand corps, interligne généreux */
+.sheet [dir='rtl'], .sheet .font-arabic { font-family: 'Amiri', 'Noto Naskh Arabic', serif; line-height: 1.9; }
+
+/* Alvéole de QCM (kinetics: checkbox-draw + choice-chips) */
+.bubble {
+  width: 2rem; height: 2rem; border-radius: 9999px; border: 2px solid rgb(var(--c-accent) / 0.55);
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  font-size: 0.8rem; font-weight: 700; color: rgb(var(--c-accent));
+  transition: transform .3s var(--spring), background .2s ease, border-color .2s ease, color .2s ease;
+}
+.bubble .tick {
+  fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .32s var(--glide) .05s;
+  width: 1rem; height: 1rem;
+}
+.bubble-letter { grid-area: 1 / 1; transition: opacity .15s ease; }
+.bubble .tick-svg { grid-area: 1 / 1; opacity: 0; }
+.bubble.is-on { background: rgb(var(--c-graphite)); border-color: rgb(var(--c-graphite)); color: rgb(var(--c-bg)); transform: scale(1.1); }
+.bubble.is-on .bubble-letter { opacity: 0; }
+.bubble.is-on .tick-svg { opacity: 1; }
+.bubble.is-on .tick { stroke-dashoffset: 0; }
+.bubble.is-ok, .bubble.is-ko { color: #fff; transform: none; }
+.bubble.is-ok { background: rgb(var(--c-correct)); border-color: rgb(var(--c-correct)); }
+.bubble.is-ko { background: rgb(var(--c-incorrect)); border-color: rgb(var(--c-incorrect)); }
+.bubble.is-ok .bubble-letter, .bubble.is-ko .bubble-letter { opacity: 0; }
+.bubble.is-ok .tick-svg, .bubble.is-ko .tick-svg { opacity: 1; }
+.bubble.is-ok .tick, .bubble.is-ko .tick { stroke-dashoffset: 0; }
+
+/* Rail d'onglets étagés (tranche de la copie) */
+.tab-rail { display: none; flex-direction: column; gap: 4px; align-items: flex-start; }
+@media (min-width: 768px) { .tab-rail { display: flex; } }
+.tab-rail a {
+  display: flex; align-items: center; width: 3.25rem; padding-inline: .5rem; transform: translateX(-1rem); border-radius: 0 .5rem .5rem 0;
+  background: rgb(var(--c-accent) / .12); color: rgb(var(--c-accent)); font-size: .75rem; font-weight: 700;
+  transition: transform .35s var(--glide), background .2s ease, color .2s ease;
+}
+.tab-rail a:hover, .tab-rail a:focus-visible, .tab-rail a.is-current { transform: translateX(0); background: rgb(var(--c-accent)); color: rgb(var(--c-bg)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble, .bubble .tick, .tab-rail a { transition-duration: 0.01ms !important; }
+  .bubble.is-on { transform: none; }
 }
 
 html,
@@ -26,7 +123,9 @@ body {
   margin: 0;
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   
   /* Islamic Pattern Background */
@@ -36,13 +135,18 @@ body {
   background-attachment: fixed;
 }
 
+::selection {
+  background: rgba(197, 160, 89, 0.35);
+  color: var(--color-text);
+}
+
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent text-bg px-6 py-3 font-bold uppercase tracking-wider shadow-gold transition duration-300 active:scale-[0.98] hover:bg-accent-light hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent text-bg px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] shadow-gold transition duration-200 active:scale-[0.98] hover:bg-accent-light hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-transparent text-accent border border-accent/40 px-6 py-3 font-bold uppercase tracking-wider transition duration-300 active:scale-[0.98] hover:bg-accent/10 hover:border-accent;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-transparent text-accent border border-accent/35 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] transition duration-200 active:scale-[0.98] hover:bg-accent/10 hover:border-accent;
   }
 
   .btn-accent {
@@ -50,7 +154,35 @@ body {
   }
 
   .card {
-    @apply bg-surface/80 backdrop-blur-md rounded-xl border border-accent/20 shadow-card p-6 sm:p-8;
+    @apply bg-surface/85 backdrop-blur-md rounded-xl border border-accent/15 shadow-card p-5 sm:p-6;
+  }
+
+  .page-shell {
+    @apply mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8;
+  }
+
+  .page-header {
+    @apply mb-8 flex flex-wrap items-end justify-between gap-4;
+  }
+
+  .page-header h1 {
+    @apply max-w-3xl text-2xl sm:text-3xl;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.14em] text-accent;
+  }
+
+  .field-control {
+    @apply min-h-11 w-full rounded-lg border border-accent/25 bg-bg/70 px-3 text-sm text-white outline-none transition placeholder:text-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/15;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em];
+  }
+
+  .stat-card {
+    @apply rounded-xl border border-accent/15 bg-surface/70 px-4 py-4 shadow-soft;
   }
 
   .ornament-border {
@@ -68,7 +200,7 @@ body {
   }
   
   .title-display {
-    @apply font-display text-accent uppercase tracking-[0.2em] leading-tight;
+    @apply font-display text-accent font-semibold uppercase tracking-[0.08em] leading-tight;
   }
 
   /* Bouton-icône carré (réorganiser / éditer / supprimer) */
@@ -98,6 +230,7 @@ body {
 }
 
 /* Scrollbar */
+html:has(.sheet) { scrollbar-color: rgb(89 96 119 / .6) rgb(238 240 247); }
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -120,4 +253,12 @@ body {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
