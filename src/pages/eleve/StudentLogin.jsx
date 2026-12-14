@@ -116,6 +116,7 @@ export default function StudentLogin() {
         </button>
         <p className="text-xs text-muted text-center">
           Pas encore de compte ? <Link to="/eleve/inscription" className="text-accent underline">S'inscrire</Link>
+          {' · '}<Link to="/mot-de-passe-oublie" className="text-accent underline">Mot de passe oublié ?</Link>
         </p>
       </form>
     </div>

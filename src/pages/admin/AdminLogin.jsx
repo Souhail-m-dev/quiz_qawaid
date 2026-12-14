@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { supabase } from '../../lib/supabase.js';
 
@@ -13,7 +13,11 @@ export default function AdminLogin() {
     setError(null);
     const { data, error: authError } = await supabase.auth.signInWithPassword({ email, password });
     if (authError) {
-      setError(authError.message);
+      setError(/invalid login credentials/i.test(authError.message)
+        ? 'Email ou mot de passe incorrect.'
+        : /email not confirmed/i.test(authError.message)
+          ? "Email non confirmé : ouvrez le lien reçu par email."
+          : `Connexion impossible (${authError.message}). Vérifiez votre réseau puis réessayez.`);
       return;
     }
     const { data: profile, error: pErr } = await supabase
@@ -72,6 +76,7 @@ export default function AdminLogin() {
           {isSubmitting ? 'Connexion…' : 'Se connecter'}
         </button>
       </form>
+      <p className="mt-6 text-center text-sm"><Link to="/mot-de-passe-oublie" className="text-accent underline">Mot de passe oublié ?</Link></p>
     </div>
   );
 }

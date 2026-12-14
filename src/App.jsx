@@ -29,6 +29,8 @@ import ExamInstructions from './pages/exam/ExamInstructions.jsx';
 import ExamRun from './pages/exam/ExamRun.jsx';
 import ExamDone from './pages/exam/ExamDone.jsx';
 import InviteAccept from './pages/InviteAccept.jsx';
+import MotDePasseOublie from './pages/MotDePasseOublie.jsx';
+import NouveauMotDePasse from './pages/NouveauMotDePasse.jsx';
 import QuizRoute from './pages/revision/QuizRoute.jsx';
 import TenantHome from './pages/public/TenantHome.jsx';
 import MatierePage from './pages/public/MatierePage.jsx';
@@ -54,6 +56,8 @@ export default function App() {
             {/* Espace élève: inscription libre, accès aux examens après validation admin. */}
             <Route path="/eleve/inscription" element={<StudentSignup />} />
             <Route path="/eleve/login" element={<StudentLogin />} />
+            <Route path="/mot-de-passe-oublie" element={<MotDePasseOublie />} />
+            <Route path="/nouveau-mot-de-passe" element={<NouveauMotDePasse />} />
             <Route path="/eleve" element={<RequireStudent><StudentDashboard /></RequireStudent>} />
           </Route>
 
